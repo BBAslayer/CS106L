@@ -13,8 +13,9 @@
 #include <set>
 #include <string>
 #include <unordered_set>
+#include <sstream>
 
-std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
+std::string kYourName = "BBA Slayer"; // Don't forget to change this!
 
 /**
  * Takes in a file name and returns a set containing all of the applicant names as a set.
@@ -29,6 +30,14 @@ std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
  */
 std::set<std::string> get_applicants(std::string filename) {
   // STUDENT TODO: Implement this function.
+  std::ifstream file {"students.txt"};
+  std::set<std::string> applicants;
+  std::string line;
+
+  while (std::getline(file, line))
+    applicants.insert(line);
+
+  return applicants;
 }
 
 /**
@@ -39,8 +48,16 @@ std::set<std::string> get_applicants(std::string filename) {
  * @param students  The set of student names.
  * @return          A queue containing pointers to each matching name.
  */
-std::queue<const std::string*> find_matches(std::string name, std::set<std::string>& students) {
+std::queue<const std::string*> find_matches(const std::string& name,const std::set<std::string>& students) {
   // STUDENT TODO: Implement this function.
+  std::queue<const std::string*> matches;
+  std::istringstream name_stream {name};
+  std::string first_name, last_name;
+  name_stream >> first_name >> last_name;
+  for (const auto& student : students)
+    if (first_name[0] == student[0] && last_name[0] == student.substr(student.find(' ') + 1)[0])
+      matches.push(&student);
+  return matches;
 }
 
 /**
@@ -55,6 +72,7 @@ std::queue<const std::string*> find_matches(std::string name, std::set<std::stri
  */
 std::string get_match(std::queue<const std::string*>& matches) {
   // STUDENT TODO: Implement this function.
+  return matches.empty() ? "NO MATCHES FOUND." : *matches.front();
 }
 
 /* #### Please don't remove this line! #### */
